@@ -19,4 +19,4 @@ This repository's own:
 - The site follows the compact style of
   [`DESIGN.md`](https://wazoo.dev/DESIGN.md). `src/web/tokens.css` is a copy of
   wazoo.dev's `design-system/tokens.css`: change it there first. Style with its
-  `--wz-*` tokens.
+  `--wz-*` tokens. `src/web/favicon.svg` is wazoo.dev's too: never edit it here.
