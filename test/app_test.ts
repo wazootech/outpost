@@ -19,8 +19,9 @@ await addEntries(db, ada, [
   { date: "2026-01-15", action: "reply", postId: "4" },
 ]);
 
+const site = { db, hosts: "", now, catchUp: async () => {} };
 const visit = (path: string, email: string | null = "ada@example.com") =>
-  handle(new Request(`https://game.example${path}`), { db, email, now });
+  handle(new Request(`https://game.example${path}`), { ...site, email });
 const board = async (query: string) =>
   (await (await visit(`/api/leaderboard${query}`)).json()) as Board;
 
@@ -110,8 +111,8 @@ test("a long range is charted by week", async () => {
 
 test("other addresses and methods are refused", async () => {
   expect((await visit("/nope")).status).toBe(404);
-  const post = new Request("https://game.example/", { method: "POST" });
-  const answer = await handle(post, { db, email: "ada@example.com", now });
+  const post = new Request("https://game.example/", { method: "PUT" });
+  const answer = await handle(post, { ...site, email: "ada@example.com" });
   expect(answer.status).toBe(405);
 });
 

@@ -55,5 +55,9 @@ tbody th { font-weight: 600; white-space: normal; }
 .chart .box { fill: var(--card); stroke: var(--line); }
 .chart .tip .value { fill: var(--ink); font-weight: 700; }
 .chart .dot { stroke: var(--card); stroke-width: 2; }
+.stack { display: grid; gap: .75rem; justify-items: start; }
+.stack p, .stack label { margin: 0; }
+.stack input:not([type=checkbox]), .stack select { display: block; width: 18rem; max-width: 100%; }
+.check { font-weight: 400; }
 summary { cursor: pointer; }
 `;

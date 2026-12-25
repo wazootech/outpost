@@ -13,7 +13,9 @@ export default {
     return handle(request, {
       db: env.DB,
       email: identity?.email ?? null,
+      hosts: env.HOST_EMAIL ?? "",
       now: new Date(),
+      catchUp: (since) => env.SYNC.create({ params: { since } }),
     });
   },
 

@@ -1,10 +1,17 @@
-import type { Game } from "../game.ts";
 import { type Html, html } from "./html.ts";
 import { STYLE } from "./style.ts";
 
+/** Frame is what every page shows around its content. */
+export interface Frame {
+  /** The game's name. */
+  name: string;
+  /** True shows the link to the host's page. */
+  host: boolean;
+}
+
 /** page puts a page's content in the site's frame. */
 export function page(
-  game: Pick<Game, "name">,
+  { name, host }: Frame,
   title: string,
   content: Html,
   status = 200,
@@ -14,13 +21,15 @@ export function page(
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>${title} · ${game.name}</title>
+        <title>${title} · ${name}</title>
         <link rel="stylesheet" href="/style.css" />
       </head>
       <body>
         <header>
-          <strong>${game.name}</strong>
+          <strong>${name}</strong>
           <a href="/">Leaderboard</a>
+          <a href="/you">You</a>
+          ${host && html`<a href="/host">Host</a>`}
         </header>
         <main>${content}</main>
       </body>

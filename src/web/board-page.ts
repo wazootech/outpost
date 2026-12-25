@@ -1,11 +1,10 @@
 import type { Board, BoardPlayer } from "../board.ts";
-import type { Action, Game } from "../game.ts";
+import type { Action } from "../game.ts";
 import type { Period } from "../range.ts";
 import { breakdown, dailyTable } from "./board-tables.ts";
 import { progressChart } from "./chart.ts";
 import { type Html, html } from "./html.ts";
 import { colorOf, shortDate, sparkline } from "./marks.ts";
-import { page } from "./page.ts";
 
 const PERIOD_NAMES: Record<Period, string> = {
   today: "Today",
@@ -16,53 +15,41 @@ const PERIOD_NAMES: Record<Period, string> = {
 
 /** BoardView is what the leaderboard page shows. */
 export interface BoardView {
-  game: Game;
   actions: Action[];
   board: Board;
   /** The chosen ready-made range. Null for custom dates. */
   period: Period | null;
 }
 
-/** boardPage shows the leaderboard, its filters and everyone's progress. */
-export function boardPage({
-  game,
-  actions,
-  board,
-  period,
-}: BoardView): Response {
+/** boardView shows the leaderboard, its filters and everyone's progress. */
+export function boardView({ actions, board, period }: BoardView): Html {
   const { from, to } = board.range;
   const dates =
     from === to ? shortDate(to) : `${shortDate(from)} to ${shortDate(to)}`;
-  return page(
-    game,
-    "Leaderboard",
-    html`<h1>Leaderboard</h1>
-      <nav class="filters" aria-label="Dates">
-        ${Object.entries(PERIOD_NAMES).map(
-          ([name, label]) =>
-            html`<a
-              href="/?period=${name}"
-              ${name === period && html`aria-current="page"`}
-              >${label}</a
-            >`,
-        )}
-        <form action="/">
-          <label
-            >From <input type="date" name="from" value="${from}" required
-          /></label>
-          <label
-            >to <input type="date" name="to" value="${to}" required
-          /></label>
-          <button>Show</button>
-        </form>
-      </nav>
-      ${
-        board.players.length === 0
-          ? html`<section>Nobody has joined yet.</section>`
-          : html`${standings(board.players, dates)} ${progressChart(board)}
-            ${breakdown(board, actions)} ${dailyTable(board)}`
-      }`,
-  );
+  return html`<h1>Leaderboard</h1>
+    <nav class="filters" aria-label="Dates">
+      ${Object.entries(PERIOD_NAMES).map(
+        ([name, label]) =>
+          html`<a
+            href="/?period=${name}"
+            ${name === period && html`aria-current="page"`}
+            >${label}</a
+          >`,
+      )}
+      <form action="/">
+        <label
+          >From <input type="date" name="from" value="${from}" required
+        /></label>
+        <label>to <input type="date" name="to" value="${to}" required /></label>
+        <button>Show</button>
+      </form>
+    </nav>
+    ${
+      board.players.length === 0
+        ? html`<section>Nobody has joined yet.</section>`
+        : html`${standings(board.players, dates)} ${progressChart(board)}
+          ${breakdown(board, actions)} ${dailyTable(board)}`
+    }`;
 }
 
 function standings(players: BoardPlayer[], dates: string): Html {
