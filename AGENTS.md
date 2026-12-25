@@ -1,0 +1,12 @@
+# Agent guidelines
+
+Wazoo's shared rules are in the
+[workspace guide](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards).
+This repository's own:
+
+- Set up with `bun install`. Before pushing, run `bun run ci`.
+- This repository is the engine. Never commit a real game's players, scores,
+  names, emails or keys: they belong in that game's own deployment. Examples and
+  tests use made-up players.
+- One deployment is one game. Nothing may assume there is only one, or that it
+  is Wazoo's.
