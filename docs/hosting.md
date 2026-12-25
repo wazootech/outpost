@@ -59,6 +59,18 @@ your players.
 New posts show up after the first night. To see earlier ones, use **Catch up** on
 the Host page.
 
+## Use your own address
+
+If your domain is on the same Cloudflare account, add these lines to the game's
+settings file and deploy again. The sign-in from step 5 covers the new address
+too.
+
+```json
+"workers_dev": false,
+"preview_urls": false,
+"routes": [{ "pattern": "game.example.com", "custom_domain": true }]
+```
+
 ## Update the game
 
 Get the new code, then apply the migrations before you deploy:
