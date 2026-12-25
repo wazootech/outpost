@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import type { BoardPlayer } from "../src/board.ts";
-import { colorOf, progressChart, sparkline } from "../src/web/chart.ts";
+import { progressChart } from "../src/web/chart.ts";
 import { html } from "../src/web/html.ts";
+import { colorOf, sparkline } from "../src/web/marks.ts";
 import { daysIn } from "../src/range.ts";
 
 const player = (joined: number, daily: number[] = []): BoardPlayer => ({
