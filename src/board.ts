@@ -10,7 +10,7 @@ import {
 
 /** Board is the leaderboard for a range of days. It is safe to show anyone. */
 export interface Board {
-  /** Starts no earlier than the first entry, so a chart has no empty years. */
+  /** Never before the first entry or after today, so charts have no empty years. */
   range: Range;
   /** Every day of the range, for the players' `daily`. */
   days: string[];
@@ -23,6 +23,8 @@ export interface BoardPlayer {
   id: number;
   name: string;
   x: string | null;
+  /** How many players joined before this one. */
+  joined: number;
   /** Points in the range. */
   points: number;
   /** Points on each day of the range. */
@@ -53,13 +55,14 @@ export async function loadBoard(
     loadPlayers(db),
     loadDays(db, today),
   ]);
-  const first = rows[0]?.date ?? range.to;
+  const to = range.to > today ? today : range.to;
+  const first = rows[0]?.date ?? to;
   const from = [first, range.from].sort().at(-1) ?? range.from;
-  const shown = { from: from > range.to ? range.to : from, to: range.to };
+  const shown = { from: from > to ? to : from, to };
   const days = daysIn(shown);
-  const board = players.map((player) => {
+  const board = players.map((player, joined) => {
     const own = rows.filter(({ playerId }) => playerId === player.id);
-    return boardPlayer(player, own, shown, days, today);
+    return { ...boardPlayer(player, own, shown, days, today), joined };
   });
   board.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
   return { range: shown, days, players: board };
@@ -71,7 +74,7 @@ function boardPlayer(
   range: Range,
   days: string[],
   today: string,
-): BoardPlayer {
+): Omit<BoardPlayer, "joined"> {
   const points: PointsByDay = new Map();
   const actions: Record<string, number> = {};
   for (const row of rows) {

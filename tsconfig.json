@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["bun", "@cloudflare/workers-types"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "scripts"]
 }

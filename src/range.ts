@@ -34,18 +34,26 @@ export function periodRange(period: Period, today: string): Range {
 export function parseRange(query: URLSearchParams, today: string): Range {
   const from = query.get("from");
   const to = query.get("to");
-  if (from === null && to === null) {
-    const name = query.get("period") ?? "week";
-    const period = PERIODS.find((known) => known === name);
-    if (!period) throw new RangeError(`period must be ${PERIODS.join(", ")}`);
-    return periodRange(period, today);
-  }
+  const period = parsePeriod(query);
+  if (period) return periodRange(period, today);
   const range = { from: from ?? DAWN, to: to ?? today };
   if (!isDate(range.from) || !isDate(range.to)) {
     throw new RangeError("from and to must be dates, such as 2026-01-31");
   }
   if (range.from > range.to) throw new RangeError("from must not be after to");
   return range;
+}
+
+/**
+ * parsePeriod reads which ready-made range an address asks for. It gives null
+ * when the address has its own dates.
+ */
+export function parsePeriod(query: URLSearchParams): Period | null {
+  if (query.has("from") || query.has("to")) return null;
+  const name = query.get("period") ?? "week";
+  const period = PERIODS.find((known) => known === name);
+  if (!period) throw new RangeError(`period must be ${PERIODS.join(", ")}`);
+  return period;
 }
 
 /** daysIn lists every day of a range. */
