@@ -87,6 +87,34 @@ export async function recordSync(
     .run();
 }
 
+/** PlayerSync is a player with how their last sync went. */
+export interface PlayerSync extends Player {
+  /** Null before the first sync. */
+  last: {
+    /** In seconds since 1970. */
+    finishedAt: number;
+    added: number;
+    problem: string | null;
+  } | null;
+}
+
+/** loadPlayerSyncs reads every player with their last sync. */
+export async function loadPlayerSyncs(db: D1Database): Promise<PlayerSync[]> {
+  const [players, { results }] = await Promise.all([
+    loadPlayers(db),
+    db
+      .prepare(
+        `SELECT player_id AS playerId, finished_at AS finishedAt, added, problem
+         FROM syncs WHERE id IN (SELECT MAX(id) FROM syncs GROUP BY player_id)`,
+      )
+      .all<NonNullable<PlayerSync["last"]> & { playerId: number }>(),
+  ]);
+  return players.map((player) => ({
+    ...player,
+    last: results.find(({ playerId }) => playerId === player.id) ?? null,
+  }));
+}
+
 /**
  * isMidnightHour says whether a game's day started within the last hour. The
  * clock that starts syncs ticks every hour, because each game has its own zone.
