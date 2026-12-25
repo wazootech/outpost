@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Each game has its own name, and with it its own Worker and database.
+  "name": "outpost",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    // No ID: the first deploy creates the database.
+    {
+      "binding": "DB",
+      "database_name": "outpost",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "workflows": [
+    { "binding": "SYNC", "name": "outpost-sync", "class_name": "SyncWorkflow" },
+  ],
+  "triggers": { "crons": ["20 * * * *"] },
+  "observability": { "enabled": true },
+}
