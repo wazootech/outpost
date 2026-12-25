@@ -1,5 +1,4 @@
 import { type Html, html } from "./html.ts";
-import { STYLE } from "./style.ts";
 
 /** Frame is what every page shows around its content. */
 export interface Frame {
@@ -17,7 +16,7 @@ export function page(
   status = 200,
 ): Response {
   const { markup } = html`<!doctype html>
-    <html lang="en">
+    <html lang="en" data-wz-density="compact">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,14 +43,7 @@ export function page(
 export const SAFETY = {
   "Cache-Control": "private, no-store",
   "Content-Security-Policy":
-    "default-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   "Referrer-Policy": "same-origin",
   "X-Content-Type-Options": "nosniff",
 };
-
-/** stylesheet serves the site's look. */
-export function stylesheet(): Response {
-  return new Response(STYLE, {
-    headers: { ...SAFETY, "Content-Type": "text/css; charset=utf-8" },
-  });
-}

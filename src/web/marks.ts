@@ -3,10 +3,10 @@ import { type Html, html } from "./html.ts";
 
 /**
  * colorOf gives a player's color. It follows the player, not their rank, so a
- * filter never changes it. After 8 players the rest are gray.
+ * filter never changes it. After 6 players the rest are gray.
  */
 export function colorOf({ joined }: BoardPlayer): string {
-  return joined < 8 ? `var(--c${joined})` : "var(--soft)";
+  return joined < 6 ? `var(--c${joined})` : "var(--wz-text-muted)";
 }
 
 /** sparkline draws numbers as small bars. The highest is full. */

@@ -1,0 +1,286 @@
+/* Wazoo's compact style: https://wazoo.dev/DESIGN.md. Use only --wz-* tokens.
+   Red is only for errors. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plex-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter.woff2") format("woff2");
+}
+
+/* Players. The design guide has no colors for people, so these start with
+   Wazoo's orange and violet. The order keeps neighbors apart for color-blind
+   readers. */
+:root {
+  color-scheme: light dark;
+  --c0: var(--wz-orange-600);
+  --c1: var(--wz-violet);
+  --c2: light-dark(#008a17, #0aac23);
+  --c3: #e24d8b;
+  --c4: light-dark(#257de0, #338ced);
+  --c5: #00a888;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--wz-bg);
+  color: var(--wz-text);
+  font: var(--wz-text-body) / var(--wz-leading-body) var(--wz-font-body);
+  letter-spacing: var(--wz-tracking-body);
+}
+main,
+header {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--wz-space-3) var(--wz-space-4);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wz-space-1) var(--wz-space-4);
+  align-items: baseline;
+}
+h1,
+h2,
+header strong {
+  margin: 0;
+  color: var(--wz-heading);
+  font-family: var(--wz-font-heading);
+  font-weight: 600;
+  letter-spacing: var(--wz-tracking-heading);
+  line-height: 1.3;
+}
+h1 {
+  font-size: var(--wz-text-h1);
+}
+h2 {
+  margin-bottom: var(--wz-space-2);
+  font-size: var(--wz-text-h2);
+}
+header strong {
+  margin-right: auto;
+  font-size: var(--wz-text-h3);
+}
+a {
+  color: var(--wz-primary-text);
+}
+section {
+  margin: var(--wz-space-3) 0;
+  padding: var(--wz-space-3) var(--wz-space-4);
+  background: var(--wz-surface);
+  border: var(--wz-border-width) solid var(--wz-line);
+  border-radius: var(--wz-radius);
+}
+p {
+  margin: var(--wz-space-2) 0 0;
+}
+ul {
+  margin: var(--wz-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+li + li {
+  margin-top: var(--wz-space-3);
+  padding-top: var(--wz-space-3);
+  border-top: var(--wz-border-width) solid var(--wz-line);
+}
+strong {
+  color: var(--wz-heading);
+  font-weight: 600;
+}
+p + button {
+  margin-top: var(--wz-space-2);
+}
+.soft {
+  color: var(--wz-text-muted);
+  font-size: var(--wz-text-caption);
+}
+.error {
+  color: var(--wz-status-error);
+}
+
+.filters,
+.filters form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wz-space-1-5);
+  align-items: center;
+}
+.filters {
+  margin: var(--wz-space-3) 0;
+}
+.filters a,
+input,
+select,
+button {
+  padding: var(--wz-space-0-5) var(--wz-space-2);
+  background: var(--wz-surface);
+  border: var(--wz-border-width) solid var(--wz-status-muted);
+  border-radius: var(--wz-radius);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.filters a {
+  text-decoration: none;
+}
+.filters a:hover,
+button:hover {
+  border-color: var(--wz-primary-text);
+  color: var(--wz-primary-text);
+}
+.filters a[aria-current] {
+  background: var(--wz-primary);
+  border-color: var(--wz-primary);
+  color: var(--wz-void-hex);
+}
+button,
+summary {
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: var(--wz-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--wz-focus);
+  outline-offset: 2px;
+}
+
+.wide {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: var(--wz-space-1-5) var(--wz-space-2);
+  border-top: var(--wz-border-width) solid var(--wz-line);
+  text-align: right;
+  white-space: nowrap;
+}
+thead th {
+  border-top: 0;
+  color: var(--wz-text-muted);
+  font-weight: 400;
+}
+tbody th {
+  color: var(--wz-heading);
+  font-weight: 400;
+  white-space: normal;
+}
+tbody tr:hover {
+  background: var(--wz-table-hover);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+tbody th a {
+  color: inherit;
+  text-decoration-color: var(--wz-primary);
+  text-underline-offset: 0.2em;
+}
+td input {
+  width: 7rem;
+}
+.points {
+  color: var(--wz-heading);
+  font-size: var(--wz-text-h3);
+  font-weight: 600;
+}
+
+.key {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.25rem;
+  margin-right: var(--wz-space-2);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wz-space-1) var(--wz-space-4);
+}
+.spark {
+  display: inline-block;
+  fill: var(--wz-text-muted);
+  vertical-align: middle;
+}
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 40rem;
+  height: auto;
+}
+.chart text {
+  fill: var(--wz-text-muted);
+  font-size: 14px;
+}
+.chart .grid {
+  stroke: var(--wz-line);
+}
+.chart .line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart .hit {
+  fill: transparent;
+}
+.chart .tip {
+  visibility: hidden;
+  pointer-events: none;
+}
+.chart .day:hover .tip {
+  visibility: visible;
+}
+.chart .hair {
+  stroke: var(--wz-text-muted);
+}
+.chart .box {
+  fill: var(--wz-bg);
+  stroke: var(--wz-status-muted);
+}
+.chart .tip .value {
+  fill: var(--wz-heading);
+  font-weight: 600;
+}
+.chart .dot {
+  stroke: var(--wz-surface);
+  stroke-width: 2;
+}
+
+.stack {
+  display: grid;
+  gap: var(--wz-space-2);
+  justify-items: start;
+}
+.stack p,
+.stack button {
+  margin: 0;
+}
+.stack input:not([type="checkbox"]),
+.stack select {
+  display: block;
+  width: 24rem;
+  max-width: 100%;
+}

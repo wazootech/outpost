@@ -109,7 +109,7 @@ function playerRow({ id, name, email, x, last }: PlayerSync): Html {
   return html`<li>
     <form method="post" action="/host/remove">
       <strong>${name}</strong> <span class="soft">${email}</span>
-      <label class="check"
+      <label
         ><input type="checkbox" name="sure" value="yes" required /> Delete all
         their points</label
       >
@@ -118,7 +118,7 @@ function playerRow({ id, name, email, x, last }: PlayerSync): Html {
     <p class="soft">
       ${x ? `@${x}` : "No X handle"}.
       ${last && `Last read ${when?.slice(0, 16).replace("T", " ")} UTC, ${last.added} new.`}
-      ${last?.problem && html`<br />Problem: ${last.problem}`}
+      ${last?.problem && html`<br /><span class="error">Problem: ${last.problem}</span>`}
     </p>
   </li>`;
 }

@@ -26,7 +26,13 @@ const board = async (query: string) =>
   (await (await visit(`/api/leaderboard${query}`)).json()) as Board;
 
 test("nobody sees anything without signing in", async () => {
-  for (const path of ["/", "/api/leaderboard", "/style.css", "/nope"]) {
+  for (const path of [
+    "/",
+    "/api/leaderboard",
+    "/style.css",
+    "/fonts/inter.woff2",
+    "/nope",
+  ]) {
     const answer = await visit(path, null);
     expect(answer.status).toBe(403);
     expect(await answer.text()).not.toContain("Ada");
@@ -107,6 +113,32 @@ test("a long range is charted by week", async () => {
   expect(await (await visit("/?period=today")).text()).not.toContain(
     '<svg\n      class="chart"',
   );
+});
+
+test("the page finds its styles and every font in them", async () => {
+  const css = await (await visit("/style.css")).text();
+  // The first is from Wazoo's tokens, the second from our own file.
+  expect(css).toContain('[data-wz-density="compact"]');
+  const fonts = [...css.matchAll(/url\("([^"]+)"\)/g)].map(([, url]) => url);
+  expect(fonts).toHaveLength(3);
+  for (const font of fonts) {
+    const { headers } = await visit(font ?? "");
+    expect(headers.get("Content-Type")).toBe("font/woff2");
+  }
+  const home = await visit("/");
+  expect(home.headers.get("Content-Security-Policy")).toContain(
+    "font-src 'self'",
+  );
+  expect(await home.text()).toContain(
+    '<html lang="en" data-wz-density="compact">',
+  );
+});
+
+test("styles use only colors and sizes that exist", async () => {
+  const css = await (await visit("/style.css")).text();
+  const defined = new Set(css.match(/--[\w-]+(?=:)/g));
+  const used = [...css.matchAll(/var\(\s*(--[\w-]+)/g)].map(([, name]) => name);
+  expect(used.filter((name) => !defined.has(name ?? ""))).toEqual([]);
 });
 
 test("other addresses and methods are refused", async () => {

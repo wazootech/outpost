@@ -7,9 +7,9 @@ export const WIDTH = 900;
 /** HEIGHT is the chart's height. */
 export const HEIGHT = 300;
 /** PLOT is where the lines go, inside the labels. */
-export const PLOT = { left: 40, right: 872, top: 12, bottom: 270 };
-const ROW = 18;
-const TIP_WIDTH = 190;
+export const PLOT = { left: 48, right: 872, top: 12, bottom: 270 };
+const ROW = 20;
+const TIP_WIDTH = 210;
 
 /** Bucket is one point in time on the chart. */
 export interface Bucket {

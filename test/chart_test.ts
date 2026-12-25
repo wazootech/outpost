@@ -24,11 +24,11 @@ test("markup in a value is escaped, also inside an attribute", () => {
   );
 });
 
-test("the first 8 players have their own color, and later ones are gray", () => {
+test("the first 6 players have their own color, and later ones are gray", () => {
   const colors = Array.from({ length: 10 }, (_, n) => colorOf(player(n)));
-  expect(new Set(colors.slice(0, 8)).size).toBe(8);
-  expect(colors[8]).toBe(colors[9]);
-  expect(colors.slice(0, 8)).not.toContain(colors[8]);
+  expect(new Set(colors.slice(0, 6)).size).toBe(6);
+  expect(colors[6]).toBe(colors[9]);
+  expect(colors.slice(0, 6)).not.toContain(colors[6]);
 });
 
 test("a week on the chart adds up its days", () => {

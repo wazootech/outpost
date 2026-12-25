@@ -105,7 +105,7 @@ function leaving(): Html {
   return html`<section>
     <h2>Leave the game</h2>
     <form class="stack" method="post" action="/you/leave">
-      <label class="check"
+      <label
         ><input type="checkbox" name="sure" value="yes" required /> Delete my
         name, handle and all my points. This can't be undone.</label
       >
