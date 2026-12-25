@@ -10,3 +10,9 @@ This repository's own:
   tests use made-up players.
 - One deployment is one game. Nothing may assume there is only one, or that it
   is Wazoo's.
+- `src/x.ts` decides what scores. X is read only through Monid, behind `XReader`.
+- Reading X spends the host's money. Keep the limits in `src/monid.ts` and
+  `src/limits.ts`.
+- Never store the name or handle of anyone who didn't join.
+- Never change a migration that is on `main`. Add a new one.
+- The site has no scripts, and every value goes through `html`, which escapes it.
