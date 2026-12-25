@@ -1,3 +1,5 @@
 node_modules/
 .wrangler/
-.dev.vars
+.dev.vars*
+# Settings of the games you host. They are yours, not part of the engine.
+games/
