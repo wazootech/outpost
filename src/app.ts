@@ -8,7 +8,8 @@ import { loadPlayerSyncs } from "./sync.ts";
 import { boardView } from "./web/board-page.ts";
 import { hostPage } from "./web/host-page.ts";
 import { type Html, html } from "./web/html.ts";
-import { page, SAFETY, stylesheet } from "./web/page.ts";
+import { styleFile } from "./web/files.ts";
+import { page, SAFETY } from "./web/page.ts";
 import { youPage } from "./web/you-page.ts";
 
 /** Visit is what a request needs besides itself. */
@@ -43,7 +44,8 @@ export async function handle(
       "This game is private. Its host must turn on Cloudflare Access.",
     );
   const url = new URL(request.url);
-  if (url.pathname === "/style.css") return stylesheet();
+  const file = styleFile(url.pathname);
+  if (file) return file;
   const game = await loadGame(db);
   const today = dateIn(game.timeZone, now);
   const isHost = hosts.split(",").some((host) => isSame(host, email));

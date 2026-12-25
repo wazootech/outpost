@@ -16,3 +16,7 @@ This repository's own:
 - Never store the name or handle of anyone who didn't join.
 - Never change a migration that is on `main`. Add a new one.
 - The site has no scripts, and every value goes through `html`, which escapes it.
+- The site follows the compact style of
+  [`DESIGN.md`](https://wazoo.dev/DESIGN.md). `src/web/tokens.css` is a copy of
+  wazoo.dev's `design-system/tokens.css`: change it there first. Style with its
+  `--wz-*` tokens.
