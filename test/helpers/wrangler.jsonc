@@ -1,0 +1,15 @@
+{
+  // Local databases for tests. Nothing here is ever deployed.
+  "name": "outpost-tests",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "GAME_1", "database_name": "game-1", "database_id": "game-1" },
+    { "binding": "GAME_2", "database_name": "game-2", "database_id": "game-2" },
+    { "binding": "GAME_3", "database_name": "game-3", "database_id": "game-3" },
+    { "binding": "GAME_4", "database_name": "game-4", "database_id": "game-4" },
+    { "binding": "GAME_5", "database_name": "game-5", "database_id": "game-5" },
+    { "binding": "GAME_6", "database_name": "game-6", "database_id": "game-6" },
+    { "binding": "GAME_7", "database_name": "game-7", "database_id": "game-7" },
+    { "binding": "GAME_8", "database_name": "game-8", "database_id": "game-8" },
+  ],
+}
