@@ -33,4 +33,4 @@ bun install && bun run ci
 ```
 
 Owner: [@EthanThatOneKid](https://github.com/EthanThatOneKid). License:
-[MIT](LICENSE).
+[MIT](LICENSE). It doesn't cover the Wazoo name or logo.

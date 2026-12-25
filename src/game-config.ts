@@ -16,10 +16,10 @@ export function gameConfig(name: string, folder: string, root: string): object {
     main: from("src/worker.ts"),
     compatibility_date: "2026-12-01",
     compatibility_flags: ["nodejs_compat"],
-    // Lets the code import its styles and fonts. Workers static assets would
+    // Lets the code import its styles, icon and fonts. Workers static assets would
     // hide who signed in.
     rules: [
-      { type: "Text", globs: ["**/*.css"], fallthrough: true },
+      { type: "Text", globs: ["**/*.css", "**/*.svg"], fallthrough: true },
       { type: "Data", globs: ["**/*.woff2"], fallthrough: true },
     ],
     // No ID: the first deploy creates the database and adds it here.

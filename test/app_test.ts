@@ -134,6 +134,17 @@ test("the page finds its styles and every font in them", async () => {
   );
 });
 
+test("the page has an icon that it may load", async () => {
+  const home = await visit("/");
+  expect(home.headers.get("Content-Security-Policy")).toContain(
+    "img-src 'self'",
+  );
+  const icon = /rel="icon"[^>]*href="([^"]+)"/.exec(await home.text())?.[1];
+  const file = await visit(icon ?? "");
+  expect(file.headers.get("Content-Type")).toBe("image/svg+xml");
+  expect(await file.text()).toContain("<svg");
+});
+
 test("styles use only colors and sizes that exist", async () => {
   const css = await (await visit("/style.css")).text();
   const defined = new Set(css.match(/--[\w-]+(?=:)/g));
